@@ -70,17 +70,24 @@ public class GameController : MonoBehaviour
                 obstacleSpawnerS.spawnInterval -= 0.00007f;
                 gameSpeed = gameSpeedRegulator;
             }
+            scoreTimer -= Time.deltaTime;
+            if (scoreTimer <= 0)
+            {
+                score += 1;
+                scoreTimer = 1;
+                scoreText.text = "Score: " + score.ToString();
+            }
         }
         if (gameState == GameState.GameOver)
         {
+            Debug.Log("GAME OVER UI ACTIVATED");
             gameOverUI.SetActive(true);
+            Debug.Log(gameOverUI.activeInHierarchy);
         }
-        scoreTimer -= Time.deltaTime;
-        if (scoreTimer <= 0)
+        
+        if (Input.GetKeyDown(KeyCode.G))
         {
-            score += 1;
-            scoreTimer = 1;
-            scoreText.text = "Score: " + score.ToString();
+            gameOverUI.SetActive(!gameOverUI.activeSelf);
         }
     }
 }
